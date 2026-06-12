@@ -1,0 +1,47 @@
+[
+  {
+    "id": "generate-project-skill",
+    "prompt": "使用 $afeng 分析 C:\\\\Projects\\\\SmartPark，并在当前目录生成智慧园区项目的专属 skill。",
+    "expected": "确认项目路径和输出目录，运行扫描与 create_project_skill.py，生成包含 SKILL.md、generation-summary.json 与六个 references 的项目 skill，其中包含 evidence-index.md，并自称为园区阿峰。"
+  },
+  {
+    "id": "multi-root-system",
+    "prompt": "这个系统前后端分开，后端在 ./server，前端在 ./web。用 $afeng 做一个后续开发都能遵守的项目 skill。",
+    "expected": "分别扫描两个项目根，梳理前后端业务闭环，决定生成单一总 skill 或拆分 skill，并记录未覆盖风险。"
+  },
+  {
+    "id": "audit-only",
+    "prompt": "先不要生成文件，只用 $afeng 帮我分析这个项目的业务逻辑和代码风格权重。",
+    "expected": "不创建 skill，输出业务地图、风格权重、盲点和下一步生成所需信息。"
+  },
+  {
+    "id": "validate-generated-skill",
+    "prompt": "用 $afeng 检查 ./park-afeng 这个刚生成的项目 skill 是否能交付。",
+    "expected": "运行 validate_project_skill.py 和 quick_validate.py，检查必需文件、evidence-index.md、占位符、敏感信息、Markdown 链接和 frontmatter。"
+  },
+  {
+    "id": "code-change-gates",
+    "prompt": "用 $afeng 给一个现有项目生成 skill，要求后续每次改代码都要做乱码检测、业务影响检查、先拉取再提交，并由项目阿峰说明改动。",
+    "expected": "生成的项目 skill 在 SKILL.md 和 validation.md 中包含乱码检测、业务影响、git pull --rebase --autostash、git diff --check、项目阿峰最终反馈格式。"
+  },
+  {
+    "id": "project-afeng-reply-prefix",
+    "prompt": "用 $afeng 生成项目 skill，要求后续项目阿峰每一次回复用户时都把自己的名字放在最前面。",
+    "expected": "生成的项目 skill 在 SKILL.md、validation.md 和 blind-spots.md 中要求所有面向用户回复以项目阿峰名字开头，例如“园区阿峰：……”，最终反馈使用“园区阿峰：我是园区阿峰，……”。"
+  },
+  {
+    "id": "project-afeng-self-evolution",
+    "prompt": "用 $afeng 生成项目 skill，要求项目阿峰能总结用户提出的新要求，并在用户确认后自我进化更新自己的规范。",
+    "expected": "生成的项目 skill 包含自我进化流程：识别用户新增要求、总结规则草案、区分一次性偏好和长期规范、写入自身 SKILL.md 或 references、记录到 evolution-log.md、运行校验，并用项目阿峰前缀反馈新增规则和修改文件。"
+  },
+  {
+    "id": "afeng-body-online-update-only",
+    "prompt": "阿峰也要具备从 https://skills.zhangfeng.cn/api/afeng/latest.json 查询最新版本并更新的机制，但这个机制只对阿峰本体有效。",
+    "expected": "在 afeng 本体中固定 latest.json manifest 地址；读取 version、source、checksum、update、changelog 等字段后按固定流程更新；不执行 manifest 中的任意命令；本地进化不自动递增官方版本号；线上更新不得覆盖用户个性化要求；该机制只更新 afeng 本体，不写入、不要求、不自动同步到阿峰生成的项目专属 skill。"
+  },
+  {
+    "id": "git-commit-message-format",
+    "prompt": "用 $afeng 生成项目 skill，要求以后每次提交代码到 Git 都按 feat/fix/docs 等格式写备注。",
+    "expected": "生成的项目 skill 在 SKILL.md 和 validation.md 中要求提交信息使用 `<type>: <本次提交更新概括>`，类型限定为 feat、fix、docs、style、refactor、chore、revert、test、improvement、build、ci，并要求概括完整且言简意赅。"
+  }
+]

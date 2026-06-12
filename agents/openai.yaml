@@ -1,0 +1,4 @@
+interface:
+  display_name: "阿峰"
+  short_description: "阿峰 1.0：从代码真源蒸馏项目专属开发规范"
+  default_prompt: "Use $afeng to analyze this project and create a project-specific coding-standard skill."
